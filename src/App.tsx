@@ -3,7 +3,7 @@ import { Navigation } from "./routes/Navigation";
 function App() {
   return (
     <>
-      <Navigation />dedde
+      <Navigation />
     </>
   );
 }
