@@ -14,4 +14,6 @@ export interface ProductContextProps {
 export interface ProductCardProps {
   product: Product;
   children?: ReactElement | ReactElement[];
+  className?: string;
+  style?: React.CSSProperties;
 }
