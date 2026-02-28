@@ -1,33 +1,48 @@
 import { ProductCard } from "../components";
+import { products } from "../data/products";
+import { useShoppingCart } from "../hooks/useShoppingCart";
 import "../styles/custom-styles.css";
 
-const product = {
-  id: "1",
-  title: "Coffe mug",
-  img: "./coffee-mug.png",
-};
-
 export const ShoppingPage = () => {
+  const { shoppingCard, onProductCountChange } = useShoppingCart();
+
   return (
     <div>
       <h1>Shopping store</h1>
       <hr />
 
       <div style={{ display: "flex", flexDirection: "row", flexWrap: "wrap" }}>
-        <ProductCard
-          product={product}
-          className="bg-dark"
-          style={{ backgroundColor: "red" }}
-        >
-          <ProductCard.Image className="custom-image" />
-          <ProductCard.Title className="text-white text-bold" />
-          <ProductCard.Buttons className="custom-buttons " />
-        </ProductCard>
-        <ProductCard product={product}>
-          <ProductCard.Image />
-          <ProductCard.Title />
-          <ProductCard.Buttons />
-        </ProductCard>
+        {products.map((product, index) => (
+          <ProductCard
+            product={product}
+            key={`${product.id}-${index}`}
+            onChange={(product, counter) =>
+              onProductCountChange({ count: counter, product })
+            }
+            value={shoppingCard[product.id]?.count ?? 0}
+          >
+            <ProductCard.Image />
+            <ProductCard.Title />
+            <ProductCard.Buttons />
+          </ProductCard>
+        ))}
+      </div>
+
+      <div className="shopping-cart">
+        {Object.entries(shoppingCard).map(([key, product]) => (
+          <ProductCard
+            product={product}
+            style={{ width: "100px" }}
+            key={key}
+            onChange={(product, counter) =>
+              onProductCountChange({ count: counter, product })
+            }
+            value={product.count}
+          >
+            <ProductCard.Image />
+            <ProductCard.Buttons />
+          </ProductCard>
+        ))}
       </div>
     </div>
   );

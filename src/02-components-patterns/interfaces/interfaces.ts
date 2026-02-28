@@ -16,4 +16,10 @@ export interface ProductCardProps {
   children?: ReactElement | ReactElement[];
   className?: string;
   style?: React.CSSProperties;
+  onChange?: (product: Product, count: number) => void;
+  value?: number;
+}
+
+export interface ProductInCart extends Product {
+  count: number;
 }
